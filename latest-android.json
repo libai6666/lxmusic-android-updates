@@ -1,8 +1,12 @@
 {
-  "version": "1.9.3",
-  "versionCode": 79,
-  "desc": "修复\n\n- 下载反复失败/卡死：修复 react-native-fs 跟随 302 重定向丢失请求头与超时的底层缺陷\n- 修复\"已完成\"但文件不存在的假完成问题，已完成任务一定有真实文件背书\n- 修复权限未授予时任务先入队秒败的问题，存储权限检查前移到入队前\n- 修复自定义源切换/暂停后旧请求继续占用流量的问题\n\n新增\n\n- 下载数据自愈：失败任务重新添加自动重试、启动清理残留临时文件、启动复检已完成任务\n- MP3 下载自动嵌入 ID3 标签（标题/艺术家/封面/歌词）\n- 下载完整性校验：文件魔数识别真实格式并修正扩展名，损坏文件自动重下\n- 安装包 SHA-256 强校验：更新清单携带哈希，代理链路防篡改\n\n优化\n\n- 下载超时+自动重试（最多 3 次），停滞 45 秒自动重连\n- 同名文件按音质区分命名，重复添加自动跳过\n- 默认内置三个国内可达的聚合音源，失效自动切换镜像\n- 自定义源日志、类型错误与翻译缺失等历史问题清理",
+  "version": "1.9.4",
+  "versionCode": 80,
+  "desc": "修复\n\n- 版本检查偶发显示旧版本号：jsDelivr 缓存竞速返回陈旧清单，已追加时间戳破除缓存\n\n优化\n\n- 默认源升级后自动恢复用户原选中的音乐源，自定义源选中状态不再被重置\n\n修复\n\n- 下载反复失败/卡死：修复 react-native-fs 跟随 302 重定向丢失请求头与超时的底层缺陷\n- 修复\"已完成\"但文件不存在的假完成问题，已完成任务一定有真实文件背书\n- 修复权限未授予时任务先入队秒败的问题，存储权限检查前移到入队前\n- 修复自定义源切换/暂停后旧请求继续占用流量的问题\n\n新增\n\n- 下载数据自愈：失败任务重新添加自动重试、启动清理残留临时文件、启动复检已完成任务\n- MP3 下载自动嵌入 ID3 标签（标题/艺术家/封面/歌词）\n- 下载完整性校验：文件魔数识别真实格式并修正扩展名，损坏文件自动重下\n- 安装包 SHA-256 强校验：更新清单携带哈希，代理链路防篡改\n\n优化\n\n- 下载超时+自动重试（最多 3 次），停滞 45 秒自动重连\n- 同名文件按音质区分命名，重复添加自动跳过\n- 默认内置三个国内可达的聚合音源，失效自动切换镜像\n- 自定义源日志、类型错误与翻译缺失等历史问题清理",
   "history": [
+    {
+      "version": "1.9.3",
+      "desc": "修复\n\n- 下载反复失败/卡死：修复 react-native-fs 跟随 302 重定向丢失请求头与超时的底层缺陷\n- 修复\"已完成\"但文件不存在的假完成问题，已完成任务一定有真实文件背书\n- 修复权限未授予时任务先入队秒败的问题，存储权限检查前移到入队前\n- 修复自定义源切换/暂停后旧请求继续占用流量的问题\n\n新增\n\n- 下载数据自愈：失败任务重新添加自动重试、启动清理残留临时文件、启动复检已完成任务\n- MP3 下载自动嵌入 ID3 标签（标题/艺术家/封面/歌词）\n- 下载完整性校验：文件魔数识别真实格式并修正扩展名，损坏文件自动重下\n- 安装包 SHA-256 强校验：更新清单携带哈希，代理链路防篡改\n\n优化\n\n- 下载超时+自动重试（最多 3 次），停滞 45 秒自动重连\n- 同名文件按音质区分命名，重复添加自动跳过\n- 默认内置三个国内可达的聚合音源，失效自动切换镜像\n- 自定义源日志、类型错误与翻译缺失等历史问题清理"
+    },
     {
       "version": "1.9.2",
       "desc": "新增\n\n- 应用内自动更新：改为从自有分发仓 lxmusic-android-updates 获取版本与安装包\n\n优化\n\n- 检查更新与下载安装包支持国内加速镜像，失败自动切换下一个地址\n\n其他\n\n- 移除原上游项目的版本检查渠道"
@@ -12,20 +16,20 @@
       "desc": "新增\n\n- 歌词页：上下滑动歌词时，停留的歌词行会显示时间条（左侧为该句时间、右侧为播放按钮），点击播放按钮即可从该句开始播放\n- 歌词页：直接点击任意歌词行即可跳转到该句播放，暂停状态下会自动开始播放（竖屏 / 横屏均支持）\n\n优化\n\n- 歌词页：滑动后 5 秒内无操作，自动回到当前正在播放的歌词位置\n- 播放页设置中的「显示歌词进度调整」默认开启\n\n其他\n\n- 新增 `npm run bump` 脚本，自动递增 version 与 versionCode\n- GitHub Actions 支持 main 分支推送后自动打包签名 APK 并发布 Release"
     }
   ],
-  "page": "https://github.com/libai6666/lxmusic-android-updates/releases/tag/v1.9.3",
+  "page": "https://github.com/libai6666/lxmusic-android-updates/releases/tag/v1.9.4",
   "assets": {
-    "arm64-v8a": "https://github.com/libai6666/lxmusic-android-updates/releases/download/v1.9.3/lx-music-mobile-v1.9.3-arm64-v8a.apk",
-    "armeabi-v7a": "https://github.com/libai6666/lxmusic-android-updates/releases/download/v1.9.3/lx-music-mobile-v1.9.3-armeabi-v7a.apk",
-    "x86_64": "https://github.com/libai6666/lxmusic-android-updates/releases/download/v1.9.3/lx-music-mobile-v1.9.3-x86_64.apk",
-    "x86": "https://github.com/libai6666/lxmusic-android-updates/releases/download/v1.9.3/lx-music-mobile-v1.9.3-x86.apk",
-    "universal": "https://github.com/libai6666/lxmusic-android-updates/releases/download/v1.9.3/lx-music-mobile-v1.9.3-universal.apk"
+    "arm64-v8a": "https://github.com/libai6666/lxmusic-android-updates/releases/download/v1.9.4/lx-music-mobile-v1.9.4-arm64-v8a.apk",
+    "armeabi-v7a": "https://github.com/libai6666/lxmusic-android-updates/releases/download/v1.9.4/lx-music-mobile-v1.9.4-armeabi-v7a.apk",
+    "x86_64": "https://github.com/libai6666/lxmusic-android-updates/releases/download/v1.9.4/lx-music-mobile-v1.9.4-x86_64.apk",
+    "x86": "https://github.com/libai6666/lxmusic-android-updates/releases/download/v1.9.4/lx-music-mobile-v1.9.4-x86.apk",
+    "universal": "https://github.com/libai6666/lxmusic-android-updates/releases/download/v1.9.4/lx-music-mobile-v1.9.4-universal.apk"
   },
-  "published": "2026-12-29T11:49:33.329Z",
+  "published": "2026-12-29T12:11:42.682Z",
   "sha256": {
-    "arm64-v8a": "325ffeb884081d60e5117a0e7cc6f888a4d05685c923f5524dc27ed7bb1df921",
-    "armeabi-v7a": "e188a8626fcb3216ad7be7d6932ba390c1f3384e0484dab3e49aafc3e803b426",
-    "x86_64": "d2e9f3620e939c1e9cd049d890147c3b17468bd4b62d7cdf9dc9a75d20efb314",
-    "x86": "073a73179349d8c2fc0143fe7899e6aa9ec2fe47c8ed6ae42471d42ab270fb33",
-    "universal": "22674fc66d0d18223f4549a326ce114065d51fa8e1db011a6e8d786a5ff25327"
+    "arm64-v8a": "ff2c349378b651476abc076d7fd94aee759ddb6a9d16e018f3bfb8e575493c31",
+    "armeabi-v7a": "9a56aed29644162ad811051af274eb139913330fb9ed28bcfb1def137b5e0362",
+    "x86_64": "e082144ffb3895e3241bd9d4fd04628196ee88aa441d3c6baf160c153b991161",
+    "x86": "14681d3b63c65230751e4b75d3a95485562ec67466c007880f7ede6c2f0a63cc",
+    "universal": "9504658e4c56304f26d359be434a0e8185276091899561bb78ee8d38c6dd5dda"
   }
 }
